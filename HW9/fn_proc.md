@@ -24,6 +24,8 @@ $$;
 -- вызов процедуры
 CALL add_new_client('Новый', 'Клиент', '+7-999-888-77-66');
 ```
+<img width="608" height="483" alt="Снимок экрана — 2026-11-26 в 13 12 27" src="https://github.com/user-attachments/assets/99ae5859-87bf-4303-80a0-62922e734d3a" />
+
 
 ### 1.2. Процедура изменения цены абонемента
 **Что делает:** Принимает ID абонемента и новую цену, обновляет запись.
@@ -47,6 +49,8 @@ $$;
 -- вызов процедуры
 CALL update_membership_price(1, 4500.00);
 ```
+<img width="615" height="504" alt="Снимок экрана — 2026-11-26 в 13 12 58" src="https://github.com/user-attachments/assets/4fce555a-acc7-46f4-8b5b-98e1865c6ed2" />
+
 
 ### 1.3. Процедура удаления клиента (с проверкой)
 **Что делает:** Удаляет клиента по ID, но только если у него нет активных абонементов.
@@ -73,6 +77,7 @@ $$;
 -- вызов процедуры
 CALL delete_client_safe(999); -- выдаст ошибку, если есть абонементы
 ```
+<img width="621" height="593" alt="Снимок экрана — 2026-11-26 в 13 13 39" src="https://github.com/user-attachments/assets/b97bec9a-e4b6-4dfc-bf2f-717718c6a74d" />
 
 ### 1.4. Запрос просмотра всех процедур
 **Что хотим получить:** Вывести список всех созданных пользовательских процедур в базе.
@@ -83,6 +88,7 @@ FROM information_schema.routines
 WHERE routine_type = 'PROCEDURE' 
   AND routine_schema = 'public';
 ```
+<img width="333" height="132" alt="image" src="https://github.com/user-attachments/assets/31187449-bfde-47a4-8cd8-0269571921e4" />
 
 ---
 
@@ -106,6 +112,7 @@ $$ LANGUAGE plpgsql;
 -- вызов
 SELECT get_trainer_full_name(1);
 ```
+<img width="612" height="626" alt="Снимок экрана — 2026-11-26 в 13 14 09" src="https://github.com/user-attachments/assets/95f6a627-4ac5-4ad3-90bc-362cd8384d2f" />
 
 **Функция 2: Посчитать количество тренировок тренера**
 ```sql
@@ -122,6 +129,7 @@ $$ LANGUAGE plpgsql;
 -- вызов 
 SELECT count_trainings_by_trainer(1);
 ```
+<img width="609" height="620" alt="Снимок экрана — 2026-11-26 в 13 14 29" src="https://github.com/user-attachments/assets/d679e20f-193a-487f-b816-d444be9a1266" />
 
 **Функция 3: Получить суммарную стоимость всех абонементов клиента**
 ```sql
@@ -138,6 +146,7 @@ $$ LANGUAGE plpgsql;
 -- вызов 
 SELECT get_client_total_spent(1);
 ```
+<img width="603" height="625" alt="Снимок экрана — 2026-11-26 в 13 14 48" src="https://github.com/user-attachments/assets/13b15f68-c0f0-4a02-abb3-4f65e6028641" />
 
 ### 2.2. Функции с переменными
 
@@ -162,6 +171,8 @@ $$ LANGUAGE plpgsql;
 --вызов
 SELECT calculate_client_age(1) AS client_age;
 ```
+<img width="610" height="635" alt="Снимок экрана — 2026-11-26 в 13 17 06" src="https://github.com/user-attachments/assets/38999763-bc1a-4fe4-838f-59e7d1dd4f62" />
+
 
 **Функция 5: Определить категорию клиента по сумме покупок**
 ```sql
@@ -187,6 +198,7 @@ $$ LANGUAGE plpgsql;
 --вызов
 SELECT get_client_category(1) AS category;
 ```
+<img width="613" height="664" alt="Снимок экрана — 2026-11-26 в 13 20 03" src="https://github.com/user-attachments/assets/ded5a32f-a552-4841-a3e4-ebb84db6887c" />
 
 **Функция 6: Получить имя клиента по его email**
 ```sql
@@ -208,6 +220,8 @@ $$;
 -- вызов
 SELECT get_client_name_by_email('ivanov@mail.ru');
 ```
+<img width="622" height="663" alt="Снимок экрана — 2026-11-26 в 13 20 28" src="https://github.com/user-attachments/assets/18252d47-cdcf-4efd-af6c-5b1d458e1700" />
+
 
 ### 2.3. Запрос просмотра всех функций
 **Что хотим получить:** Вывести список всех пользовательских функций.
@@ -218,6 +232,7 @@ FROM information_schema.routines
 WHERE routine_type = 'FUNCTION' 
   AND routine_schema = 'public';
 ```
+<img width="345" height="207" alt="Снимок экрана — 2026-11-26 в 13 20 43" src="https://github.com/user-attachments/assets/54a5b943-21ca-4d32-b36a-1a23f1618c9f" />
 
 ---
 
@@ -240,6 +255,7 @@ BEGIN
 END;
 $$;
 ```
+<img width="610" height="553" alt="Снимок экрана — 2026-11-26 в 13 21 11" src="https://github.com/user-attachments/assets/c9bbd5f7-1a18-46d4-81d7-9164ea998e88" />
 
 ---
 
@@ -267,6 +283,7 @@ BEGIN
 END;
 $$;
 ```
+<img width="612" height="547" alt="Снимок экрана — 2026-11-26 в 13 21 28" src="https://github.com/user-attachments/assets/24d8d758-1813-4af0-ba59-29fc146c5fec" />
 
 ---
 
@@ -297,6 +314,7 @@ BEGIN
 END;
 $$;
 ```
+<img width="607" height="543" alt="Снимок экрана — 2026-11-26 в 13 21 50" src="https://github.com/user-attachments/assets/a6a4aff9-a228-40c7-a06d-2c43f491ded2" />
 
 ---
 
@@ -319,6 +337,7 @@ BEGIN
 END;
 $$;
 ```
+<img width="608" height="576" alt="Снимок экрана — 2026-11-26 в 13 22 20" src="https://github.com/user-attachments/assets/5d16079f-6048-4652-96b6-9c7f77e47f58" />
 
 ---
 
@@ -340,6 +359,7 @@ EXCEPTION
 END;
 $$;
 ```
+<img width="617" height="548" alt="Снимок экрана — 2026-11-26 в 13 22 40" src="https://github.com/user-attachments/assets/c62fda8b-f591-4489-a57c-bf034162e727" />
 
 ---
 
@@ -358,3 +378,4 @@ BEGIN
 END;
 $$;
 ```
+<img width="607" height="560" alt="Снимок экрана — 2026-11-26 в 13 23 06" src="https://github.com/user-attachments/assets/9ec8b3cc-7168-4992-89e8-856158008a1d" />
