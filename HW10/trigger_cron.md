@@ -34,8 +34,7 @@ CREATE TRIGGER trg_before_insert_new_email
 BEFORE INSERT ON client
 FOR EACH ROW EXECUTE FUNCTION set_default_email();
 ```
-
-**Проверка:** `INSERT INTO client (first_name, last_name) VALUES ('Тест', 'Email');`
+<img width="415" height="69" alt="Снимок экрана — 2026-11-26 в 23 54 10" src="https://github.com/user-attachments/assets/8a284b0f-686e-4310-a16c-16340e8f91c8" />
 
 **Триггер 2 (NEW): Ограничение длительности тренировки**
 **Цель:** Не позволить создать тренировку длительностью более 180 минут.
@@ -54,7 +53,10 @@ CREATE TRIGGER trg_before_insert_new_duration
 BEFORE INSERT ON training
 FOR EACH ROW EXECUTE FUNCTION check_training_duration();
 ```
+<img width="685" height="586" alt="image" src="https://github.com/user-attachments/assets/d299a87f-aef7-4ae3-93e6-ad5440a55d3c" />
+
 **Проверка:** `INSERT INTO training (trainer_id, name, training_date, duration_min, max_participants) VALUES (1, 'Марафон', '2024-06-01 10:00', 200, 20);` *(выдаст ошибку)*
+<img width="551" height="78" alt="image" src="https://github.com/user-attachments/assets/bb7a2b47-b274-4b41-821a-2674f784636d" />
 
 ---
 
@@ -77,7 +79,10 @@ CREATE TRIGGER trg_after_delete_old_payment
 AFTER DELETE ON payment
 FOR EACH ROW EXECUTE FUNCTION log_payment_deletion();
 ```
+<img width="719" height="342" alt="image" src="https://github.com/user-attachments/assets/59c2b28a-b9a1-498a-9a92-2c0007123afd" />
+
 **Проверка:** `DELETE FROM payment WHERE payment_id = 1;` *(и посмотреть в trigger_logs)*
+<img width="827" height="77" alt="image" src="https://github.com/user-attachments/assets/94bb8bcc-c17f-436c-9a95-103517fca34c" />
 
 **Триггер 4 (OLD): Запрет изменения типа абонемента**
 **Цель:** Если тип абонемента изменился (сравниваем `OLD.type` и `NEW.type`), выдать ошибку.
@@ -96,7 +101,10 @@ CREATE TRIGGER trg_before_update_old_type
 BEFORE UPDATE ON membership
 FOR EACH ROW EXECUTE FUNCTION prevent_type_change();
 ```
+<img width="540" height="388" alt="image" src="https://github.com/user-attachments/assets/debf4c7a-be50-4965-952c-d523d21146f5" />
+
 **Проверка:** `UPDATE membership SET type = 'Годовой' WHERE membership_id = 1;` *(выдаст ошибку)*
+<img width="547" height="85" alt="image" src="https://github.com/user-attachments/assets/70cafb8f-82ce-4e1c-931e-518899d1b77a" />
 
 ---
 
@@ -118,6 +126,8 @@ CREATE TRIGGER trg_before_insert_training_date
 BEFORE INSERT ON training
 FOR EACH ROW EXECUTE FUNCTION set_training_date();
 ```
+<img width="507" height="398" alt="image" src="https://github.com/user-attachments/assets/accd5fc6-ecf3-4d2f-8aa7-b2bf6074ccf3" />
+
 **Проверка:** Вставить тренировку без даты и посмотреть, что дата появилась.
 
 **Триггер 6 (BEFORE): Запрет удаления клиента с абонементом**
@@ -137,7 +147,10 @@ CREATE TRIGGER trg_before_delete_client
 BEFORE DELETE ON client
 FOR EACH ROW EXECUTE FUNCTION prevent_client_delete_before();
 ```
+<img width="746" height="400" alt="image" src="https://github.com/user-attachments/assets/95dbc12c-b36e-4e37-8c93-b9dc1f007aad" />
+
 **Проверка:** `DELETE FROM client WHERE client_id = 1;` *(выдаст ошибку)*
+<img width="578" height="95" alt="image" src="https://github.com/user-attachments/assets/e96bd622-c060-4796-afc6-2a1ad9798cba" />
 
 ---
 
@@ -160,7 +173,11 @@ CREATE TRIGGER trg_after_insert_client
 AFTER INSERT ON client
 FOR EACH ROW EXECUTE FUNCTION log_new_client_after();
 ```
+<img width="681" height="408" alt="image" src="https://github.com/user-attachments/assets/da45bf0b-4c68-4302-92f4-f679f97f2cb8" />
+
 **Проверка:** Вставить клиента и проверить `trigger_logs`.
+<img width="782" height="78" alt="image" src="https://github.com/user-attachments/assets/36f6d553-78f2-40cb-92d2-3d19d7a8b980" />
+
 
 **Триггер 8 (AFTER): Логирование изменения цены**
 **Цель:** Запись в лог изменения цены абонемента.
@@ -179,8 +196,11 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trg_after_update_price
 AFTER UPDATE ON membership
 FOR EACH ROW EXECUTE FUNCTION log_price_update_after();
+<img width="746" height="420" alt="image" src="https://github.com/user-attachments/assets/283d231e-6909-4e88-b343-43fe70507a5d" />
+
 ```
 **Проверка:** `UPDATE membership SET price = 4000 WHERE membership_id = 1;`
+<img width="836" height="86" alt="image" src="https://github.com/user-attachments/assets/2360cb2b-0ad6-44d9-a227-dd25ec9165f2" />
 
 ---
 
@@ -204,7 +224,11 @@ CREATE TRIGGER trg_row_check_price
 BEFORE UPDATE ON membership
 FOR EACH ROW EXECUTE FUNCTION check_positive_price();
 ```
+<img width="318" height="71" alt="image" src="https://github.com/user-attachments/assets/c37a272d-f2ac-4945-9b0b-b3214dc7c9f6" />
+
 **Проверка:** `UPDATE membership SET price = -100 WHERE membership_id = 1;` *(ошибка)*
+<img width="519" height="48" alt="image" src="https://github.com/user-attachments/assets/1b428cfb-2df1-41fe-9504-3b0340082a91" />
+
 
 **Триггер 10 (ROW): Логирование посещения**
 **Цель:** Если клиент пришел (attended = TRUE), записать это в лог.
@@ -224,7 +248,10 @@ CREATE TRIGGER trg_row_log_visit
 AFTER INSERT ON visit
 FOR EACH ROW EXECUTE FUNCTION log_visit_attended();
 ```
+<img width="315" height="56" alt="image" src="https://github.com/user-attachments/assets/06e9dfea-928e-4a1f-9fef-80beae548019" />
+
 **Проверка:** Вставить запись в `visit` с `attended = true`.
+<img width="823" height="75" alt="image" src="https://github.com/user-attachments/assets/4e52abcb-f28b-438b-8e38-c58d7e72dacb" />
 
 ---
 
@@ -247,7 +274,11 @@ CREATE TRIGGER trg_stmt_update_training
 AFTER UPDATE ON training
 FOR EACH STATEMENT EXECUTE FUNCTION log_training_stmt();
 ```
+<img width="372" height="65" alt="image" src="https://github.com/user-attachments/assets/ff41e978-071e-40b5-a52d-cd0db14d7212" />
+
 **Проверка:** Обновить все строки: `UPDATE training SET duration_min = 60;` (в лог добавится 1 запись).
+<img width="843" height="74" alt="image" src="https://github.com/user-attachments/assets/80f27250-7f31-40b1-bc87-70869c0cea90" />
+
 
 **Триггер 12 (STATEMENT): Логирование массовой вставки**
 **Цель:** Отметить в логе факт массового добавления платежей.
@@ -265,7 +296,10 @@ CREATE TRIGGER trg_stmt_insert_payment
 BEFORE INSERT ON payment
 FOR EACH STATEMENT EXECUTE FUNCTION log_payment_stmt();
 ```
+<img width="399" height="75" alt="image" src="https://github.com/user-attachments/assets/7bd3ad3b-3b0d-4b76-b928-969e22387850" />
+
 **Проверка:** Вставить несколько строк одним `INSERT`.
+<img width="810" height="75" alt="image" src="https://github.com/user-attachments/assets/e91c8844-fa88-49c3-b6a7-a38d5584a57b" />
 
 ---
 
@@ -282,6 +316,8 @@ FROM information_schema.triggers
 WHERE trigger_schema = 'public'
 ORDER BY table_name;
 ```
+<img width="694" height="345" alt="image" src="https://github.com/user-attachments/assets/9c2da615-eced-402c-af90-6ca55a003c40" />
+
 ---
 
 ## 3. Cron
