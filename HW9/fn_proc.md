@@ -159,6 +159,8 @@ BEGIN
     RETURN v_age;
 END;
 $$ LANGUAGE plpgsql;
+--вызов
+SELECT calculate_client_age(1) AS client_age;
 ```
 
 **Функция 5: Определить категорию клиента по сумме покупок**
@@ -182,6 +184,8 @@ BEGIN
     RETURN v_category;
 END;
 $$ LANGUAGE plpgsql;
+--вызов
+SELECT get_client_category(1) AS category;
 ```
 
 **Функция 6: Получить имя клиента по его email**
