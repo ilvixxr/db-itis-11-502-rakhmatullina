@@ -42,6 +42,7 @@ SET enable_indexscan = off;
 SET enable_bitmapscan = off;
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE client_id > 299900;
 ```
+<img width="720" height="592" alt="Снимок экрана — 2026-12-09 в 11 56 35" src="https://github.com/user-attachments/assets/60a40680-acf6-4835-9dc1-ea4aafdec7a7" />
 
 ### 2.2. Запрос с оператором `=` (Равно)
 ```sql
@@ -49,6 +50,7 @@ SET enable_indexscan = off;
 SET enable_bitmapscan = off;
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE email = 'client_150000@example.com';
 ```
+<img width="637" height="593" alt="Снимок экрана — 2026-12-09 в 11 57 02" src="https://github.com/user-attachments/assets/fda8dbcc-82d4-4bad-8cbb-958af71ae3a5" />
 
 ### 2.3. Запрос с `LIKE '%...'` (Поиск подстроки в конце)
 ```sql
@@ -56,6 +58,7 @@ SET enable_indexscan = off;
 SET enable_bitmapscan = off;
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE email LIKE '%150000@example.com';
 ```
+<img width="633" height="596" alt="Снимок экрана — 2026-12-09 в 11 57 33" src="https://github.com/user-attachments/assets/de6311e3-be61-4bec-9776-bdf4612a602b" />
 
 ### 2.4. Запрос с `LIKE '...%'` (Поиск по началу строки)
 ```sql
@@ -63,6 +66,8 @@ SET enable_indexscan = off;
 SET enable_bitmapscan = off;
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE email LIKE 'client_150000%';
 ```
+<img width="631" height="598" alt="Снимок экрана — 2026-12-09 в 11 58 00" src="https://github.com/user-attachments/assets/fcaffd13-be87-4f98-80c9-f2a7b00b54a0" />
+
 ---
 
 ## 3. Создание индексов (B-tree и Hash)
@@ -81,22 +86,27 @@ ANALYZE client;
 ```sql
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE client_id > 299900;
 ```
+<img width="737" height="374" alt="Снимок экрана — 2026-12-09 в 15 47 38" src="https://github.com/user-attachments/assets/92842f44-8f2c-4f40-9b9e-fbacc1cda22d" />
+
 
 ### 4.2. Запрос с `=` (Использует Hash индекс)
 Для проверки Hash-индекса отключаем обычный Index Scan:
 ```sql
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE email = 'client_150000@example.com';
 ```
+<img width="785" height="401" alt="Снимок экрана — 2026-12-09 в 15 52 20" src="https://github.com/user-attachments/assets/0eecb26a-68e7-42e5-99c1-8a3b4c79b133" />
 
 ### 4.3. Запрос с `LIKE '%...'` (Поиск по концу строки)
 ```sql
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE email LIKE '%150000@example.com';
 ```
+<img width="706" height="531" alt="Снимок экрана — 2026-12-09 в 15 50 11" src="https://github.com/user-attachments/assets/24185f39-a0af-4d92-b3c5-4f9ae1d10204" />
 
 ### 4.4. Запрос с `LIKE '...%'` (Поиск по началу строки)
 ```sql
 EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM client WHERE email LIKE 'client_150000%';
 ```
+<img width="704" height="529" alt="Снимок экрана — 2026-12-09 в 15 50 31" src="https://github.com/user-attachments/assets/32da6692-01f3-4147-81b2-98f46e4c8022" />
 
 ---
 
