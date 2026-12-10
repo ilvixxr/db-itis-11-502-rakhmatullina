@@ -360,12 +360,23 @@ SELECT cron.schedule(
 
 ### 3.4. Запрос на просмотр истории кронов
 ```sql
-SELECT jobid, jobname, schedule, status, return_message, start_time 
-FROM cron.job_run_details
-ORDER BY start_time DESC;
+SELECT
+    r.jobid,
+    j.jobname,
+    j.schedule,
+    r.status,
+    r.return_message,
+    r.start_time
+FROM cron.job_run_details r
+JOIN cron.job j ON r.jobid = j.jobid
+ORDER BY r.start_time DESC;
 ```
+<img width="748" height="500" alt="image" src="https://github.com/user-attachments/assets/daad92c4-59a1-44b5-9f7f-c456f743a52c" />
+
 
 ### 3.5. Запрос на просмотр активных кронов
 ```sql
 SELECT * FROM cron.job;
 ```
+<img width="623" height="326" alt="image" src="https://github.com/user-attachments/assets/9cefaace-7e5d-4bd9-b444-5a4c49722f6f" />
+
