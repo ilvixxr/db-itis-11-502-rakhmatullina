@@ -204,9 +204,10 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER trg_after_update_price
 AFTER UPDATE ON membership
 FOR EACH ROW EXECUTE FUNCTION log_price_update_after();
+```
+
 <img width="746" height="420" alt="image" src="https://github.com/user-attachments/assets/283d231e-6909-4e88-b343-43fe70507a5d" />
 
-```
 **Проверка:** `UPDATE membership SET price = 4000 WHERE membership_id = 1;`
 <img width="836" height="86" alt="image" src="https://github.com/user-attachments/assets/2360cb2b-0ad6-44d9-a227-dd25ec9165f2" />
 
