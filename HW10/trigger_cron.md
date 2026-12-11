@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS trigger_logs (
 *Триггеры, которые работают с новыми данными (`NEW`).*
 
 **Триггер 1 (NEW): Автоматическая установка email при вставке**
+
 **Цель:** Если при добавлении клиента email пустой, подставить сгенерированный.
 ```sql
 CREATE OR REPLACE FUNCTION set_default_email()
@@ -37,6 +38,7 @@ FOR EACH ROW EXECUTE FUNCTION set_default_email();
 <img width="415" height="69" alt="Снимок экрана — 2026-11-26 в 23 54 10" src="https://github.com/user-attachments/assets/8a284b0f-686e-4310-a16c-16340e8f91c8" />
 
 **Триггер 2 (NEW): Ограничение длительности тренировки**
+
 **Цель:** Не позволить создать тренировку длительностью более 180 минут.
 ```sql
 CREATE OR REPLACE FUNCTION check_training_duration()
@@ -64,6 +66,7 @@ FOR EACH ROW EXECUTE FUNCTION check_training_duration();
 *Триггеры, которые работают со старыми данными (`OLD`).*
 
 **Триггер 3 (OLD): Логирование удаления платежа**
+
 **Цель:** Записать в лог, какой платеж и на какую сумму был удален.
 ```sql
 CREATE OR REPLACE FUNCTION log_payment_deletion()
@@ -85,6 +88,7 @@ FOR EACH ROW EXECUTE FUNCTION log_payment_deletion();
 <img width="827" height="77" alt="image" src="https://github.com/user-attachments/assets/94bb8bcc-c17f-436c-9a95-103517fca34c" />
 
 **Триггер 4 (OLD): Запрет изменения типа абонемента**
+
 **Цель:** Если тип абонемента изменился (сравниваем `OLD.type` и `NEW.type`), выдать ошибку.
 ```sql
 CREATE OR REPLACE FUNCTION prevent_type_change()
@@ -112,6 +116,7 @@ FOR EACH ROW EXECUTE FUNCTION prevent_type_change();
 *Триггеры, которые срабатывают до выполнения операции.*
 
 **Триггер 5 (BEFORE): Установка даты создания**
+
 **Цель:** При вставке тренировки автоматически проставить текущую дату и время.
 ```sql
 CREATE OR REPLACE FUNCTION set_training_date()
@@ -131,6 +136,7 @@ FOR EACH ROW EXECUTE FUNCTION set_training_date();
 **Проверка:** Вставить тренировку без даты и посмотреть, что дата появилась.
 
 **Триггер 6 (BEFORE): Запрет удаления клиента с абонементом**
+
 **Цель:** Запрет `DELETE`, если у клиента есть записи в `membership`.
 ```sql
 CREATE OR REPLACE FUNCTION prevent_client_delete_before()
@@ -158,6 +164,7 @@ FOR EACH ROW EXECUTE FUNCTION prevent_client_delete_before();
 *Триггеры, которые срабатывают после выполнения операции.*
 
 **Триггер 7 (AFTER): Логирование добавления клиента**
+
 **Цель:** Запись в лог факта добавления нового клиента.
 ```sql
 CREATE OR REPLACE FUNCTION log_new_client_after()
@@ -180,6 +187,7 @@ FOR EACH ROW EXECUTE FUNCTION log_new_client_after();
 
 
 **Триггер 8 (AFTER): Логирование изменения цены**
+
 **Цель:** Запись в лог изменения цены абонемента.
 ```sql
 CREATE OR REPLACE FUNCTION log_price_update_after()
@@ -205,9 +213,10 @@ FOR EACH ROW EXECUTE FUNCTION log_price_update_after();
 ---
 
 ### 1.5. Row level (Строчные триггеры)
-*Триггеры `FOR EACH ROW` срабатывают для каждой строки. Примеры выше (Триггеры 1, 3, 5, 7) уже являются строчными. Но сделаем еще два специфичных.*
+*Триггеры `FOR EACH ROW` срабатывают для каждой строки. 
 
 **Триггер 9 (ROW): Защита от отрицательной цены**
+
 **Цель:** Не дать установить отрицательную цену абонемента.
 ```sql
 CREATE OR REPLACE FUNCTION check_positive_price()
@@ -231,6 +240,7 @@ FOR EACH ROW EXECUTE FUNCTION check_positive_price();
 
 
 **Триггер 10 (ROW): Логирование посещения**
+
 **Цель:** Если клиент пришел (attended = TRUE), записать это в лог.
 ```sql
 CREATE OR REPLACE FUNCTION log_visit_attended()
@@ -259,6 +269,7 @@ FOR EACH ROW EXECUTE FUNCTION log_visit_attended();
 *Триггеры `FOR EACH STATEMENT` срабатывают один раз на весь запрос.*
 
 **Триггер 11 (STATEMENT): Очистка кэша**
+
 **Цель:** При любом обновлении таблицы тренировок делать пометку в логе.
 ```sql
 CREATE OR REPLACE FUNCTION log_training_stmt()
@@ -281,6 +292,7 @@ FOR EACH STATEMENT EXECUTE FUNCTION log_training_stmt();
 
 
 **Триггер 12 (STATEMENT): Логирование массовой вставки**
+
 **Цель:** Отметить в логе факт массового добавления платежей.
 ```sql
 CREATE OR REPLACE FUNCTION log_payment_stmt()
@@ -327,6 +339,7 @@ CREATE EXTENSION IF NOT EXISTS pg_cron;
 ```
 
 ### 3.1. Крон 1: Очистка старых логов
+
 **Цель:** Каждый день в полночь удалять логи старше 30 дней.
 ```sql
 SELECT cron.schedule(
@@ -337,6 +350,7 @@ SELECT cron.schedule(
 ```
 
 ### 3.2. Крон 2: Проверка абонементов
+
 **Цель:** Каждое утро проверять, не истек ли срок абонемента.
 ```sql
 SELECT cron.schedule(
@@ -348,6 +362,7 @@ SELECT cron.schedule(
 ```
 
 ### 3.3. Крон 3: Бэкап
+
 **Цель:** Каждое воскресенье делать отметку о бэкапе.
 ```sql
 SELECT cron.schedule(
