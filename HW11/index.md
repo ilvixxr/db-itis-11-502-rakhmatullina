@@ -34,8 +34,6 @@ ANALYZE training;
 
 ## 2. Замеры БЕЗ индексов (EXPLAIN ANALYZE BUFFERS)
 
-Для получения чистых замеров без индексов параметры `enable_indexscan` и `enable_bitmapscan` временно отключались, чтобы заставить планировщик использовать Seq Scan.
-
 ### 2.1. Запрос с оператором `>` (Больше)
 ```sql
 SET enable_indexscan = off;
