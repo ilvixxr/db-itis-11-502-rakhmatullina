@@ -335,10 +335,6 @@ ORDER BY table_name;
 
 ## 3. Cron
 
-```sql
-CREATE EXTENSION IF NOT EXISTS pg_cron;
-```
-
 ### 3.1. Крон 1: Очистка старых логов
 
 **Цель:** Каждый день в полночь удалять логи старше 30 дней.
